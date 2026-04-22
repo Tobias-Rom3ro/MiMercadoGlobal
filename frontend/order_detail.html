@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Detalle del Pedido - MiMercadoGlobal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="profile.html">
+      <div class="logo-icon">🛍️</div>
+      <span class="logo-text">MiMercadoGlobal</span>
+    </a>
+    <nav>
+      <a href="profile.html">Mi Perfil</a>
+      <a href="orders.html">Mis Pedidos</a>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">
+    <a href="profile.html">Inicio</a> › <a href="orders.html">Mis Pedidos</a> › <span id="breadcrumb-id">Pedido</span>
+  </div>
+  <div class="page-title" id="page-title">Detalle del Pedido</div>
+
+  <main>
+    <a href="orders.html" class="back-link">← Volver a pedidos</a>
+
+    <div id="order-detail-container">
+      <div class="card" style="padding:48px; text-align:center;">
+        <div style="font-size:40px">⏳</div>
+        <div style="color:var(--text3); margin-top:12px;">Cargando pedido...</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/order_detail.js"></script>
+</body>
+</html>

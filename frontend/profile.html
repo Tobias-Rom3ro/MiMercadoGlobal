@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mi Perfil - MiMercadoGlobal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="profile.html">
+      <div class="logo-icon">🛍️</div>
+      <span class="logo-text">MiMercadoGlobal</span>
+    </a>
+    <nav>
+      <a href="profile.html" class="active">Mi Perfil</a>
+      <a href="orders.html">Mis Pedidos</a>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">
+    <a href="profile.html">Inicio</a> › <a href="profile.html">Usuario</a> › <span>Panel de Control</span>
+  </div>
+  <div class="page-title">Panel de Control</div>
+
+  <main>
+    <div class="dashboard-grid">
+
+      <!-- LEFT: Perfil + pedidos recientes -->
+      <div style="display:flex; flex-direction:column; gap:20px;">
+
+        <!-- Perfil -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-icon teal">👤</div>
+              Mi Perfil
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="profile-data">
+              <div class="state-msg"><div class="icon">⏳</div>Cargando perfil...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Últimos Pedidos -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-icon blue">📦</div>
+              Pedidos Recientes
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                  <th>Dirección</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="orders-list">
+                <tr><td colspan="4" class="state-msg">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Detalle del pedido -->
+      <div class="right-panel" id="detail-panel">
+        <div class="card" style="padding:48px 32px; text-align:center;">
+          <div style="font-size:48px; margin-bottom:16px;">🗂️</div>
+          <div style="font-size:16px; font-weight:600; color:var(--text); margin-bottom:8px;">Selecciona un pedido</div>
+          <div style="font-size:14px; color:var(--text3);">Haz clic en cualquier fila para ver el detalle del pedido.</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
