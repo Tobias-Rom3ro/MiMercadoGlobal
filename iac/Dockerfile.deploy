@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Instalar dependencias del script de deploy
+RUN pip install --no-cache-dir boto3 awscli
+
+# Copiar código IaC y lambdas
+COPY iac/ ./iac/
+
+# Instalar dependencias para empaquetar en el ZIP de Lambda
+RUN pip install --no-cache-dir -r iac/requirements-lambda.txt
+
+WORKDIR /app/iac
+
+# El script de deploy configura el endpoint via variable de entorno
+CMD ["python", "deploy.py", "--seed"]

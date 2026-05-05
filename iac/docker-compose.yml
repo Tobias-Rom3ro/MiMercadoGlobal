@@ -1,0 +1,69 @@
+# ─── Red compartida ───────────────────────────────────────────────────────────
+# Lambda dentro de MiniStack accede a Redis y DynamoDB por nombre de servicio.
+# Configuramos DOCKER_NETWORK para que MiniStack adjunte sus contenedores a esta red.
+networks:
+  mmg_net:
+    name: mmg_net
+
+services:
+
+  # ── MiniStack (reemplaza dynamodb-local, simula API GW + Lambda + DynamoDB) ──
+  ministack:
+    image: ministackorg/ministack
+    container_name: ministack
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # para Lambda en contenedor real
+    environment:
+      DOCKER_NETWORK: mmg_net          # Lambda usará esta red
+      MINISTACK_REGION: us-east-1
+    networks:
+      - mmg_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_ministack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── Redis (ElastiCache real) ──────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - mmg_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 5
+
+  # ── Deploy IaC (corre una sola vez y termina) ──────────────────────────────
+  deploy:
+    build:
+      context: ..
+      dockerfile: iac/Dockerfile.deploy
+    container_name: iac-deploy
+    depends_on:
+      ministack:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      MINISTACK_ENDPOINT: http://ministack:4566
+      REDIS_HOST_LAMBDA: redis       # host que verán las Lambdas en runtime
+    networks:
+      - mmg_net
+    # Después del deploy, el contenedor termina (exit 0)
+
+  # ── Frontend ────────────────────────────────────────────────────────────────
+  frontend:
+    image: nginx:alpine
+    container_name: frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ../frontend:/usr/share/nginx/html
+    networks:
+      - mmg_net

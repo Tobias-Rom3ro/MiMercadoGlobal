@@ -1,0 +1,5 @@
+# Dependencias que van dentro del ZIP de cada Lambda
+# MiniStack NO incluye boto3 en el runtime, hay que empaquetarlas
+boto3
+botocore
+redis
